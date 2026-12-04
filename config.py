@@ -9,7 +9,11 @@ class Settings(BaseSettings):
         env_file_encoding='utf-8',
     )
 
-    database_url : str
+    database_name: str = 'blog'
+    database_user: str = 'bloguser'
+    database_password: SecretStr = SecretStr("blogpass")
+    database_host: str = "127.0.0.1"
+
 
     secret_key: SecretStr
     algorithm: str = "HS256"

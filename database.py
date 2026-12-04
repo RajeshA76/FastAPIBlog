@@ -5,8 +5,10 @@ from sqlalchemy.orm import DeclarativeBase#, sessionmaker
 from config import settings
 
 
+DATABASE_URL = f"postgresql+psycopg://{settings.database_user}:{settings.database_password.get_secret_value()}@{settings.database_host}/{settings.database_name}"
+
 engine = create_async_engine(
-    settings.database_url,
+    DATABASE_URL,
     # connect_args={"check_same_thread": False}, # sqlite3 blocks cross-thread use by default; FastAPI uses a thread pool, so allow it
 )
 
