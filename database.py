@@ -1,11 +1,19 @@
 # from sqlalchemy import create_engine
 from sqlalchemy.ext.asyncio import AsyncSession,async_sessionmaker,create_async_engine
 from sqlalchemy.orm import DeclarativeBase#, sessionmaker
+from sqlalchemy.engine import URL
 
 from config import settings
 
-
-DATABASE_URL = f"postgresql+psycopg://{settings.database_user}:{settings.database_password.get_secret_value()}@{settings.database_host}/{settings.database_name}"
+DATABASE_URL = URL.create(
+    "postgresql+psycopg",
+    username=settings.database_user,
+    password=settings.database_password.get_secret_value(),
+    host=settings.database_host,
+    port=5432,
+    database=settings.database_name,
+    query={"sslmode": "require"},
+)
 
 engine = create_async_engine(
     DATABASE_URL,
