@@ -11,8 +11,7 @@ services:
       # Override the local DATABASE_URL so the app reaches the "db" service
       # over the compose network instead of 127.0.0.1.
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-    # Apply Alembic migrations, then start the app.
-    command: sh -c "alembic upgrade head && fastapi run main.py --host 0.0.0.0 --port 8000"
+    # Migrations run via the image's docker-entrypoint.sh before the app starts.
     depends_on:
       db:
         condition: service_healthy

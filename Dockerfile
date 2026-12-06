@@ -32,6 +32,9 @@ COPY . .
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
+# Windows checkouts lose the exec bit and may add CRLF; fix both.
+RUN sed -i 's/\r$//' docker-entrypoint.sh && chmod +x docker-entrypoint.sh
+
 # Runtime stage: copy only the app and its virtual environment.
 FROM base AS runtime
 WORKDIR /app
@@ -51,4 +54,6 @@ EXPOSE 8000
 
 # Settings (DATABASE_URL, SECRET_KEY, S3_*, MAIL_*) come from environment
 # variables, e.g. `docker run --env-file .env ...`; .env is not baked in.
+# The entrypoint applies Alembic migrations, then execs CMD.
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
 CMD ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "8000"]
