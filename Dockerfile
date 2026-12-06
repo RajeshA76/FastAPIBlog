@@ -56,4 +56,4 @@ EXPOSE 8000
 # variables, e.g. `docker run --env-file .env ...`; .env is not baked in.
 # The entrypoint applies Alembic migrations, then execs CMD.
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
-CMD ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "8000", "--forwarded-allow-ips", "*"]
